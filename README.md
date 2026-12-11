@@ -2509,3 +2509,185 @@ Bu yapı sayesinde dersin başında öğrencilerin dikkatini konuya çekebilir, 
 * * *
 
 <img width="2196" height="2424" alt="image" src="https://github.com/user-attachments/assets/bb6c47d8-96ae-47e2-8ed1-48113deb7526" />
+
+# 4. Rapor Oluşturma
+
+## 4.1. Ders Raporlarını Alma, Filtreleme ve Excel'e Kaydetme
+
+* * *
+
+### **1.Aşama: Ders içi Raporlar menüsünü açın**
+
+İlgili dersin ana sayfasına girin. Üstteki ikincil gezinme çubuğunda **Raporlar** (Reports) sekmesine tıklayın; ekran genişliğine göre bu seçenek **Daha fazla → Raporlar** (More → Reports) menüsünün altında yer alabilir.
+
+<img width="1169" height="725" alt="image" src="https://github.com/user-attachments/assets/95a10439-1b23-4496-83b3-29f72bd6113b" />
+
+
+### **2.Aşama: İhtiyacınız olan rapor türünü seçin**
+
+* * *
+
+İncelemek istediğiniz rapora tıklayın (örneğin genel ilerleme için **Kurs tamamlama**, detaylı tıklama geçmişi için **Günlükler**).
+
+<img width="995" height="461" alt="image" src="https://github.com/user-attachments/assets/de02a3dc-5dbc-4f2c-9a92-17a12254df46" />
+
+
+* * *
+
+<img width="1234" height="839" alt="image" src="https://github.com/user-attachments/assets/09f6f30a-2ef6-4d22-ab7b-032591befbc0" />
+
+
+* * *
+
+### **3.Aşama: Filtreleri uygulayarak raporu özelleştirin**
+
+* * *
+
+Tablonun üst kısmındaki filtre alanlarından **Grup**, **Katılımcı**, **Tarih**, **Etkinlik** veya **Ad/Soyad baş harfi** kriterlerini belirleyin. Etkinlik tamamlama raporunda kriterleri seçin.
+
+*Doğrulama:* Tablo yenilenir ve yalnızca seçtiğiniz kriterlere uyan öğrenciler veya işlemler listelenir.
+
+<img width="1872" height="1530" alt="image" src="https://github.com/user-attachments/assets/dd601ee0-f988-4405-b91f-934b753380a7" />
+
+
+* * *
+
+### **4.Aşama: Tabloyu Excel (.xlsx) olarak indirin**
+
+* * *
+
+Sayfanın en altına inin. **Tablo verilerini şu biçimde indir** (Download table data as) açılır menüsünden **Microsoft Excel (.xlsx)** seçeneğini işaretleyip **İndir** (Download) düğmesine tıklayın. Moodle 5.3 ile birlikte **Kurs tamamlama** raporu da uyguladığınız mevcut filtreleri koruyarak Excel olarak iner.
+
+*Doğrulama:* Tarayıcınızın indirilenler klasörüne `.xlsx` uzantılı dosya kaydedilir ve Excel'de açıldığında ekrandaki filtrelenmiş satırlarla birebir eşleşir.
+
+<img width="1412" height="559" alt="image" src="https://github.com/user-attachments/assets/3a95bfb0-587b-446a-909e-92ec923fe799" />
+
+## 4.2. Sınav Raporu Alma, Özelleştirme ve Excel'e Kaydetme
+
+* * *
+
+### **1.Aşama: Sınavın Sonuçlar ekranını açın**
+
+Ders sayfasında ilgili sınav etkinliğine tıklayın. Üst gezinme çubuğundan Sonuçlar (Results) sekmesine geçin. 
+
+<img width="1207" height="869" alt="image" src="https://github.com/user-attachments/assets/66254744-0957-46d4-b5e3-380812b96ef6" />
+
+* * *
+
+<img width="850" height="635" alt="image" src="https://github.com/user-attachments/assets/c75fe44a-68b0-44e7-8fbd-a2beeff789f4" />
+
+* * *
+
+<img width="1209" height="890" alt="image" src="https://github.com/user-attachments/assets/ee6712e7-33a4-4454-ac98-1cfaa02e7a0e" />
+
+
+### **2.Aşama: Rapor Türünü Seçin**
+
+* * *
+
+Sayfanın sol üstündeki rapor seçici açılır menüsünden ihtiyacınız olan görünümü belirleyin: puan özeti için **Notlar**, öğrenci cevap dökümü için **Yanıtlar**, soru analizi için **İstatistikler** veya açık uçlu soruları puanlamak için **Elle not verme** seçeneğini açın.
+
+<img width="752" height="329" alt="image" src="https://github.com/user-attachments/assets/11593eb1-44a5-4830-bf74-19e8522d8319" />
+
+
+### **3.Aşama: Rapora Dahil Edilecek Kapsamı ve Sütun Ayarlarını Özelleştirin**
+
+* * *
+
+Üstteki **Rapora ne dahil edilsin** ayar formunu açın ve kriterleri belirleyip **Raporu göster** (Show report) düğmesine tıklayın:
+
+- **Uygulamalar:** Sınavı uygulayan kayıtlı kullanıcılar, uygulamayanlar, her ikisi veya sınavı uygulayan tüm kullanıcılar seçeneklerinden birini belirleyin.
+- **Notlar raporunda:** Soru bazlı puan sütunlarının gösterilip gösterilmeyeceğini ve sayfa başına satır sayısını ayarlayın.
+- **Yanıtlar raporunda:** Özellikle rastgele soru havuzu kullanıldığında **Soru metni**, **Öğrenci yanıtı** ve **Doğru yanıt** sütunlarını açıp kapatın; etkileşimli soru davranışında ilk, son veya tüm denemeleri seçin.
+
+<img width="1039" height="471" alt="image" src="https://github.com/user-attachments/assets/93e5ba0b-2f31-48a6-8037-6071630228ec" />
+
+* * *
+
+<img width="676" height="247" alt="image" src="https://github.com/user-attachments/assets/dc78bbd1-f1ba-4ca1-ac5d-db00149fd07f" />
+
+
+* * *
+
+<img width="1872" height="3262" alt="image" src="https://github.com/user-attachments/assets/2587f9fc-7eaa-46a6-9f46-93886a1ec8be" />
+
+
+### **4.Aşama: Gerekirse Tekil Denemeleri İnceleyin, Yeniden Notlandırın veya Silin**
+
+* * *
+
+**Notlar** tablosunda bir öğrencinin puan bağlantısına tıklayarak sınav kağıdını öğrencinin gördüğü biçimde inceleyebilirsiniz. Hatalı soru düzeltmesi sonrası veya geçersiz denemeler için satır başındaki onay kutularını işaretleyip tablo altından seçili denemeleri **yeniden notlandırabilir** veya **silebilirsiniz**.
+
+<img width="1118" height="908" alt="image" src="https://github.com/user-attachments/assets/0692c2b1-2575-455d-ac2e-f5b56f8f7f6a" />
+
+
+### **5.Aşama: Raporu Excel (.xlsx) Olarak İndirin**
+
+* * *
+
+Tablonun hemen üzerindeki **Tablo verilerini şu biçimde indir** (Download table data as) açılır menüsünden **Microsoft Excel (.xlsx)** seçeneğini seçip **İndir** (Download) düğmesine tıklayın. Uyguladığınız filtreler ve seçtiğiniz sütun ayarları korunarak dosya cihazınıza kaydedilir.
+
+<img width="531" height="234" alt="image" src="https://github.com/user-attachments/assets/4bc0983d-949b-4275-a0fa-880e0c538933" />
+
+* * *
+
+<img width="1120" height="399" alt="image" src="https://github.com/user-attachments/assets/86e823e9-e03c-45c3-8111-947ebe7b7433" />
+
+
+### **İstatistikler ve Elle Not Verme Raporlarına Özel İpuçları**
+
+- **İstatistikler (Statistics) raporunu Excel'e alma:** Bu ekranda hem **tam raporu** (sınav genel özeti ve tüm soruların ayrıntılı analizi) hem de yalnızca **sınav yapısı analizi tablosunu** ayrı ayrı Excel veya diğer tablo biçimlerinde indirebilirsiniz.
+- **Elle not verme (Manual grading) ekranında otomatik soruları düzenleme:** Varsayılan olarak yalnızca yazılı/açık uçlu gibi elle puanlama gerektiren sorular listelenir; ancak otomatik puanlanan bir sorunun notunu elle güncellemek isterseniz ekranın üstündeki seçenekten **otomatik notlandırılan soruları da göster** ayarını açabilirsiniz.
+
+## 4.3. Not Defteri (Grades) Raporunu Özelleştirme ve Excel'e Aktarma
+
+* * *
+
+### **1. Adım: Notlar bölümünden Dışa Aktar ekranına geçin**
+
+**Ders sayfasının üst menüsünden Notlar (Grades) sekmesine tıklayın. Sol üstteki açılır menüde (varsayılan olarak değerlendirici raporu yazar) Dışa aktar (Export) seçeneğini seçin.**
+
+***Doğrulama:* Dışa aktarma formatı seçeneklerinin bulunduğu sayfa açılır.**
+
+<img width="1120" height="399" alt="image" src="https://github.com/user-attachments/assets/1dc7207a-cc55-4f86-b045-3f76ec31c60e" />
+
+<img width="379" height="661" alt="image" src="https://github.com/user-attachments/assets/808e15f0-6403-4aa6-bd89-d5e81635e5d2" />
+
+
+### **2. Adım: Excel elektronik tablosu biçimini seçin**
+
+* * *
+
+İkinci açılır menüden **Excel elektronik tablosu** (Excel spreadsheet) seçeneğini belirleyin.
+
+*Doğrulama:* Sayfada **Dahil edilecek not ögeleri** (Grade items to be included) onay kutuları görünür.
+
+<img width="856" height="846" alt="image" src="https://github.com/user-attachments/assets/2ceb1cd3-3d39-4a3e-a530-67c55bb9e226" />
+
+
+### **3. Adım: Sütunları ve not görünümünü özelleştirin**
+
+* * *
+
+Raporda görünmesini istemediğiniz etkinliklerin onay işaretini kaldırın (yalnızca sınıf listesi ve e-posta adresleri için **Tümünü seç/hiçbirini seçme** bağlantısıyla ögeleri temizleyebilirsiniz). Ardından **Dışa aktarma biçimi seçenekleri** (Export format options) başlığını genişleterek geri bildirimleri dahil etme, not gösterim türü (Gerçek, Yüzde, Harf) ve ondalık basamak sayısı ayarlarını yapın.
+
+*Doğrulama:* Yalnızca seçili etkinlikler ve istediğiniz not gösterim seçenekleri işaretli kalır.
+
+<img width="750" height="157" alt="image" src="https://github.com/user-attachments/assets/60a78d7e-6d05-4469-8bb7-277afba717de" />
+
+
+* * *
+
+<img width="631" height="283" alt="image" src="https://github.com/user-attachments/assets/2315cde4-8931-4aa5-b581-c7626ea8845e" />
+
+
+### **4. Adım: Excel dosyasını oluşturup kaydedin**
+
+* * *
+
+Sayfanın altındaki **İndir** (Download) düğmesine tıklayın. *Doğrulama:* Ders adını içeren `.xlsx` dosyası bilgisayarınıza iner; dosyayı açtığınızda seçtiğiniz ögeler ayrı sütunlar halinde görüntülenir.
+
+<img width="1263" height="573" alt="image" src="https://github.com/user-attachments/assets/38764eba-6e29-432c-99c1-202f9e19e186" />
+
+
+* * *
