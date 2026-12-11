@@ -21,25 +21,30 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Görselleri indir ve stil dosyalarını hazırla
+      - name: Görselleri indir ve doğrula
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
-          cat << 'EOF' > prepare.py
-          import json, os, re, sys, time, urllib.error, urllib.request
+          cat << 'EOF' > download_images.py
+          import json, os, re, subprocess, sys, time, urllib.request
 
-          IMG_DIR = "_pdf_imgs"
+          IMG_DIR = "pdfimgs"
           os.makedirs(IMG_DIR, exist_ok=True)
           md_text = open("README.md", encoding="utf-8").read()
 
           signed = {}
-          token, repo = os.environ.get("GITHUB_TOKEN", ""), os.environ.get("GITHUB_REPOSITORY", "")
+          token = os.environ.get("GITHUB_TOKEN", "")
+          repo = os.environ.get("GITHUB_REPOSITORY", "")
           if token and repo:
               try:
                   req = urllib.request.Request(
                       f"https://api.github.com/repos/{repo}/readme",
-                      headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github.html+json", "User-Agent": "Mozilla/5.0"},
+                      headers={
+                          "Authorization": f"Bearer {token}",
+                          "Accept": "application/vnd.github.html+json",
+                          "User-Agent": "Mozilla/5.0",
+                      },
                   )
                   html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", errors="ignore")
                   for u in re.findall(r'https://[^\s"\'<>]+', html):
@@ -47,92 +52,207 @@ jobs:
                           m = re.search(r'([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})', u, re.I)
                           if m:
                               signed[m.group(1).lower()] = u.replace("&", "&")
-                  print(f"API imzali gorsel: {len(signed)}")
+                  print(f"API imzali gorsel sayisi: {len(signed)}")
               except Exception as e:
-                  print(f"API uyarisi: {e}")
+                  print(f"API on tarama uyarisi: {e}")
 
           urls = list(dict.fromkeys(
               re.findall(r'<img\b[^>]*?\bsrc=["\'](https?://[^"\']+)["\']', md_text, re.I)
               + re.findall(r'!\[[^\]]*\]\((https?://[^)\s]+)\)', md_text)
           ))
-          print(f"Toplam gorsel: {len(urls)}")
+          print(f"README.md icinde bulunan benzersiz gorsel: {len(urls)}")
 
-          headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36"}
-          url_map, failed = {}, 0
+          def detect_ext(data):
+              if data.startswith(b"\x89PNG\r\n\x1a\n"):
+                  return ".png"
+              if data.startswith(b"\xff\xd8\xff"):
+                  return ".jpg"
+              if data.startswith((b"GIF87a", b"GIF89a")):
+                  return ".gif"
+              if data.startswith(b"RIFF") and data[8:12] == b"WEBP":
+                  return ".webp"
+              if b"<svg" in data[:500].lower():
+                  return ".svg"
+              return None
+
+          def fetch_url(url, out_tmp):
+              cmd = [
+                  "curl", "-sS", "-L", "--max-time", "30",
+                  "-A", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36",
+                  "-w", "%{http_code}", "-o", out_tmp, url
+              ]
+              res = subprocess.run(cmd, capture_output=True, text=True)
+              code = res.stdout.strip()
+              data = open(out_tmp, "rb").read() if os.path.exists(out_tmp) else b""
+              return code, data, res.stderr.strip()
+
+          img_map, failed, total_bytes = {}, 0, 0
+          tmp_file = os.path.join(IMG_DIR, "tmp.bin")
+
           for i, orig in enumerate(urls, 1):
               m = re.search(r'([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})', orig, re.I)
               cands = ([signed[m.group(1).lower()]] if m and m.group(1).lower() in signed else []) + [orig]
               saved = None
+              last_err = ""
               for u in cands:
                   for attempt in range(1, 5):
-                      try:
-                          resp = urllib.request.urlopen(urllib.request.Request(u, headers=headers), timeout=30)
-                          data, ct = resp.read(), resp.headers.get("Content-Type", "").lower()
-                          if len(data) < 100 or data.lstrip()[:15].lower().startswith((b"<!doctype", b"<html")):
-                              raise ValueError("HTML dondu")
-                          ext = ".jpg" if "jpeg" in ct or "jpg" in ct else ".webp" if "webp" in ct else ".gif" if "gif" in ct else ".png"
-                          saved = f"{IMG_DIR}/img_{i:04d}{ext}"
-                          open(saved, "wb").write(data)
+                      code, data, stderr = fetch_url(u, tmp_file)
+                      ext = detect_ext(data)
+                      if code == "200" and ext:
+                          fname = f"img{i:04d}{ext}"
+                          fpath = os.path.join(IMG_DIR, fname)
+                          os.replace(tmp_file, fpath)
+                          saved = f"/{IMG_DIR}/{fname}"
+                          total_bytes += len(data)
                           break
-                      except urllib.error.HTTPError as err:
-                          if err.code in (429, 500, 502, 503, 504):
-                              time.sleep((2 ** attempt) * 2)
-                          else:
-                              break
-                      except Exception:
-                          time.sleep(2 * attempt)
+                      preview = data[:80].decode("utf-8", errors="replace").replace("\n", " ")
+                      last_err = f"HTTP={code} boyut={len(data)} stderr={stderr} onizleme={preview}"
+                      if code in ("429", "500", "502", "503", "504", "000"):
+                          time.sleep((2 ** attempt) * 2)
+                      else:
+                          break
                   if saved:
                       break
               if saved:
-                  url_map[orig] = saved
+                  img_map[orig] = saved
               else:
                   failed += 1
-                  print(f"BASARISIZ: {orig}")
-              time.sleep(0.2)
+                  print(f"BASARISIZ [{i}]: {orig} -> {last_err}")
+              time.sleep(0.15)
 
-          print(f"SONUC: Indirilen={len(url_map)}/{len(urls)}, Basarisiz={failed}")
-          if urls and not url_map:
+          if os.path.exists(tmp_file):
+              os.remove(tmp_file)
+
+          print(f"SONUC: Indirilen={len(img_map)}/{len(urls)}, Basarisiz={failed}, Boyut={total_bytes/1048576:.2f} MB")
+          open("img_map.json", "w", encoding="utf-8").write(json.dumps(img_map, ensure_ascii=False))
+          if urls and len(img_map) == 0:
+              print("HATA: Gecerli hicbir gorsel indirilemedi!")
               sys.exit(1)
-
-          out_md = md_text
-          for k, v in url_map.items():
-              out_md = out_md.replace(k, v)
-          out_md = re.sub(r'(<img\b[^>]*?)\s+(?:width|height)=["\'][^"\']*["\']', r'\1', out_md, flags=re.I)
-          out_md = re.sub(r'(<img\b[^>]*?)\s+(?:width|height)=["\'][^"\']*["\']', r'\1', out_md, flags=re.I)
-          open("README_local.md", "w", encoding="utf-8").write(out_md)
-
-          css = """
-          body { font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 10.5pt; line-height: 1.6; color: #1f2937; }
-          h1 { font-size: 18pt; border-bottom: 2px solid #F98012; padding-bottom: 6px; break-after: avoid; }
-          h1:not(:first-of-type) { break-before: page; }
-          h2 { font-size: 14pt; color: #C85A00; break-after: avoid; }
-          h3, h4 { break-after: avoid; }
-          img { max-width: 100% !important; max-height: 220mm !important; width: auto !important; height: auto !important; display: block; margin: 12px auto; border: 1px solid #e5e7eb; border-radius: 6px; break-inside: avoid; }
-          table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 9.5pt; break-inside: avoid; }
-          th, td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; }
-          th { background-color: #fff7ed; color: #9a3412; }
-          a { color: #c2410c; text-decoration: none; }
-          """
-          open("pdf-style.css", "w", encoding="utf-8").write(css)
-
-          cfg = {
-              "stylesheet": ["pdf-style.css"],
-              "launch_options": {"args": ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"]},
-              "pdf_options": {
-                  "format": "A4", "timeout": 0, "printBackground": True, "displayHeaderFooter": True,
-                  "margin": {"top": "20mm", "bottom": "20mm", "left": "16mm", "right": "16mm"},
-                  "headerTemplate": "<div></div>",
-                  "footerTemplate": '<div style="font-size:9px;width:100%;text-align:center;color:#6b7280;font-family:sans-serif;">Sayfa <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
-              },
-          }
-          open("pdf-config.json", "w", encoding="utf-8").write(json.dumps(cfg))
           EOF
-          python3 prepare.py
+          python3 download_images.py
 
-      - name: Markdown dosyasını PDF'e dönüştür
+      - name: Chrome ile doğrulanmış PDF oluştur
         run: |
-          npx --yes md-to-pdf README_local.md --config-file pdf-config.json
-          mv README_local.pdf README.pdf
+          npm install --no-save marked puppeteer
+          cat << 'EOF' > build_pdf.mjs
+          import fs from 'fs';
+          import http from 'http';
+          import path from 'path';
+          import { marked } from 'marked';
+          import puppeteer from 'puppeteer';
+
+          let md = fs.readFileSync('README.md', 'utf-8');
+          const imgMap = JSON.parse(fs.readFileSync('img_map.json', 'utf-8'));
+
+          for (const [orig, localPath] of Object.entries(imgMap)) {
+            md = md.split(orig).join(localPath);
+          }
+
+          let bodyHtml = marked.parse(md, { gfm: true });
+          bodyHtml = bodyHtml.replace(/<img\b[^>]*>/gi, (tag) =>
+            tag
+              .replace(/\s+(?:width|height|loading)=["'][^"']*["']/gi, '')
+              .replace(/<img\b/i, '<img loading="eager"')
+          );
+
+          const fullHtml = `<!DOCTYPE html>
+          <html lang="tr">
+          <head>
+          <meta charset="UTF-8">
+          <style>
+            body { font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 10.5pt; line-height: 1.6; color: #1f2937; }
+            h1 { font-size: 18pt; border-bottom: 2px solid #F98012; padding-bottom: 6px; break-after: avoid; }
+            h1:not(:first-of-type) { break-before: page; }
+            h2 { font-size: 14pt; color: #C85A00; break-after: avoid; }
+            h3, h4 { break-after: avoid; }
+            img { max-width: 100% !important; max-height: 215mm !important; width: auto !important; height: auto !important; display: block; margin: 12px auto; border: 1px solid #e5e7eb; border-radius: 6px; break-inside: avoid; }
+            table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 9.5pt; break-inside: avoid; }
+            th, td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; }
+            th { background-color: #fff7ed; color: #9a3412; }
+            a { color: #c2410c; text-decoration: none; }
+            hr { border: none; border-top: 1px solid #e5e7eb; margin: 16px 0; }
+          </style>
+          </head>
+          <body>${bodyHtml}</body>
+          </html>`;
+
+          fs.writeFileSync('index.html', fullHtml, 'utf-8');
+
+          const mime = {
+            '.html': 'text/html; charset=utf-8',
+            '.png': 'image/png',
+            '.jpg': 'image/jpeg',
+            '.gif': 'image/gif',
+            '.webp': 'image/webp',
+            '.svg': 'image/svg+xml',
+          };
+
+          const server = http.createServer((req, res) => {
+            const reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
+            const rel = reqPath === '/' ? 'index.html' : reqPath.replace(/^\/+/, '');
+            const filePath = path.resolve(rel);
+            if (!filePath.startsWith(process.cwd()) || !fs.existsSync(filePath)) {
+              res.writeHead(404);
+              res.end('Not found');
+              return;
+            }
+            const ext = path.extname(filePath).toLowerCase();
+            res.writeHead(200, { 'Content-Type': mime[ext] || 'application/octet-stream' });
+            fs.createReadStream(filePath).pipe(res);
+          });
+
+          await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+          const { port } = server.address();
+
+          const browser = await puppeteer.launch({
+            args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+            protocolTimeout: 600000,
+          });
+
+          try {
+            const page = await browser.newPage();
+            await page.goto(`http://127.0.0.1:${port}/index.html`, { waitUntil: 'networkidle0', timeout: 0 });
+
+            const stats = await page.evaluate(async () => {
+              const imgs = Array.from(document.querySelectorAll('img'));
+              await Promise.all(
+                imgs.map((img) => {
+                  if (img.complete) return img.decode().catch(() => {});
+                  return new Promise((r) => {
+                    img.onload = () => img.decode().catch(() => {}).finally(r);
+                    img.onerror = r;
+                  });
+                })
+              );
+              const broken = imgs.filter((i) => i.naturalWidth === 0).map((i) => i.getAttribute('src'));
+              return { total: imgs.length, loaded: imgs.length - broken.length, broken };
+            });
+
+            console.log(`Chrome DOM gorsel kontrolu: Yuklenen=${stats.loaded} / Toplam=${stats.total}`);
+            if (stats.broken.length > 0) {
+              console.log('Yuklenemeyen ilk 5 gorsel:', stats.broken.slice(0, 5));
+            }
+            if (stats.total > 0 && stats.loaded === 0) {
+              throw new Error('Chrome icinde hicbir gorsel yuklenemedi!');
+            }
+
+            await page.pdf({
+              path: 'README.pdf',
+              format: 'A4',
+              printBackground: true,
+              displayHeaderFooter: true,
+              timeout: 0,
+              margin: { top: '20mm', bottom: '20mm', left: '16mm', right: '16mm' },
+              headerTemplate: '<div></div>',
+              footerTemplate:
+                '<div style="font-size:9px;width:100%;text-align:center;color:#6b7280;font-family:sans-serif;">Sayfa <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+            });
+          } finally {
+            await browser.close();
+            server.close();
+          }
+          EOF
+          node build_pdf.mjs
           ls -lh README.pdf
 
       - name: PDF çıktısını indirilebilir yap
