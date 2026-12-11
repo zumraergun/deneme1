@@ -2227,3 +2227,285 @@ Bu yapı sayesinde dersin başında öğrencilerin dikkatini konuya çekebilir, 
 #### **Örnek İçerik:**
 
 <img width="1029" height="473" alt="image" src="https://github.com/user-attachments/assets/04a67c22-e35a-4eaa-abb6-aad5e02f7222" />
+
+# 3. Kullanıcı Rolü için Eğitim Rehberi
+
+## 3.1. Kullanıcı Girişi ve Profil Oluşturma
+
+### **1. Aşama: Web Adresi ve Kullanıcı Parola Girişi**
+
+* * *
+
+**Bu aşamada; 1-6 arasında gösterilen aşamalar sırası ile uygulanır ve sisteme giriş yapılır.**
+
+<img width="1614" height="841" alt="image" src="https://github.com/user-attachments/assets/b3f11311-dc72-4058-a013-ad65aba28083" />
+
+
+### **2. Aşama: Öğrenci Profil Ayarları**
+
+* * *
+
+**Bu aşamada; 7-44 arasında gösterilen aşamalar sırası ile uygulanır ve profil ayarları yapılır.**
+
+<img width="1614" height="525" alt="image" src="https://github.com/user-attachments/assets/21fcab97-0307-48b9-abb0-3eb80324f754" />
+
+
+* * *
+
+<img width="1674" height="607" alt="image" src="https://github.com/user-attachments/assets/2cf99442-12cd-43aa-aaad-fffd3228854c" />
+
+
+* * *
+
+<img width="1733" height="1091" alt="image" src="https://github.com/user-attachments/assets/99a921bb-ac1b-493a-ad49-6737998fcbb4" />
+
+
+* * *
+
+<img width="1616" height="868" alt="image" src="https://github.com/user-attachments/assets/4cda26e4-f49a-447a-87e0-e2e0abd5c611" />
+
+
+* * *
+
+<img width="1626" height="1038" alt="image" src="https://github.com/user-attachments/assets/797898d4-4f29-4515-b045-78ad41d0d059" />
+
+
+* * *
+
+<img width="1604" height="885" alt="image" src="https://github.com/user-attachments/assets/b9e46dfd-ed66-4803-8590-633c5e1a2d99" />
+
+
+* * *
+
+<img width="1611" height="815" alt="image" src="https://github.com/user-attachments/assets/6c840242-5c39-46a6-847a-ea06d7fe2da9" />
+
+* * *
+
+<img width="931" height="762" alt="image" src="https://github.com/user-attachments/assets/595e16e0-2520-47f7-93c1-2684a749c450" />
+
+
+* * *
+
+<img width="944" height="868" alt="image" src="https://github.com/user-attachments/assets/e2767313-f1d0-4f68-9123-6583b83db6af" />
+
+
+### **3. Aşama: Parola/Şifre Ayarları**
+
+* * *
+
+**Bu aşamada; 1-7 arasında gösterilen aşamalar sırası ile uygulanır ve profil ayarları yapılır.**
+
+<img width="1611" height="802" alt="image" src="https://github.com/user-attachments/assets/b9924032-126b-4c53-8c58-8d2cf9d1a638" />
+
+
+* * *
+
+<img width="1614" height="1032" alt="image" src="https://github.com/user-attachments/assets/a080294d-f43c-46c4-80f1-f06c90237e42" />
+
+
+**Profil ayarları ile ilgili işlemler tamamlandı.**
+
+## 3.2. Kursa Başlangıç
+
+### **1. Aşama: Kursa Başlama**
+
+* * *
+
+**Bu aşamada; Atanan Kurslara başlamak için 1-10 arasında gösterilen aşamalar sırası ile incelenir ve kurs içeriği görüntülenir.**
+
+<img width="1613" height="812" alt="image" src="https://github.com/user-attachments/assets/fad576e0-434a-49d4-b9b6-c55c51068201" />
+
+
+* * *
+
+<img width="1738" height="1018" alt="image" src="https://github.com/user-attachments/assets/de8e3a95-5db6-469f-9b5a-67569b1fbf68" />
+
+
+* * *
+
+<img width="1755" height="1006" alt="image" src="https://github.com/user-attachments/assets/de3ee20e-49cd-4ed8-b370-31d26d147227" />
+
+
+* * *
+
+<img width="1179" height="661" alt="image" src="https://github.com/user-attachments/assets/420a0d2a-db63-4906-a2a3-6bf307abe718" />
+
+
+### **2. Aşama: Etkileşimli Kitap Kullanma**
+
+* * *
+
+**Ön Test veya Mini Test aşamasını tamamladıktan sonra Etkileşimli Kitap içeriğine erişim sağlanır.**
+
+**Bu aşamada; 1-3 arasında gösterilen aşamalar ile etkileşimli kitap açılır ve tam ekran yapılıp eğitime başlanır. Ardından diğer aşamalara geçilir.**
+
+<img width="1912" height="991" alt="image" src="https://github.com/user-attachments/assets/73309123-4c80-47b9-8a50-dcf2f38e1dfc" />
+
+
+* * *
+
+ 
+
+**Bu aşamada; ders içeriğini kullanmak için 1-13 arasında gösterilen aşamalar sırası ile yapılır ve etkileşimli kitap tamamlanır.**
+
+* * *
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/cd7fba46-d92f-4479-ba6c-c1d4c839796f" />
+
+
+* * *
+
+<img width="1254" height="512" alt="image" src="https://github.com/user-attachments/assets/55460cd9-c428-46a3-9c03-bdc9087fd20d" />
+
+
+* * *
+
+<img width="1254" height="512" alt="image" src="https://github.com/user-attachments/assets/1532891f-edd8-4b9a-a225-0db5135adc66" />
+
+
+* * *
+
+<img width="1144" height="470" alt="image" src="https://github.com/user-attachments/assets/2867f159-2ded-4f00-84f0-a93446233d76" />
+
+
+* * *
+
+<img width="1199" height="661" alt="image" src="https://github.com/user-attachments/assets/d7047b7c-ba8a-4d1a-8357-018b65ddcc88" />
+
+
+* * *
+
+<img width="1244" height="829" alt="image" src="https://github.com/user-attachments/assets/4c26b536-583a-4f91-a523-3c3fc1bcaa93" />
+
+
+#### **Diğer Soru İçerikleri**
+
+<img width="3492" height="2106" alt="image" src="https://github.com/user-attachments/assets/2b1575ef-d882-42eb-aebb-7dcd7bc65f94" />
+
+
+* * *
+
+<img width="1396" height="1820" alt="image" src="https://github.com/user-attachments/assets/c13b6589-ec3a-4c68-a742-5a71ad275e7d" />
+
+
+* * *
+
+<img width="1915" height="1191" alt="image" src="https://github.com/user-attachments/assets/ce3be349-fabd-497c-8164-6a3d8d3d1abe" />
+
+
+**Son aşama ile beraber Etkileşimli Kitap içeriği tamamlanır. Bir sonraki sayfaya geçerek Sınav aşaması hakkında bilgi alabilirsiniz.**
+
+## 3.3. Sınav Uygulaması
+
+### **1. Aşama: Sınava Giriş**
+
+* * *
+
+**Bu aşamada; Sınava başlamak ve tamamlamak için 1-20 arasında gösterilen aşamalar sırası ile yapılır ve sorular çözülerek sınav aşaması tamamlanır.**
+
+<img width="1835" height="683" alt="image" src="https://github.com/user-attachments/assets/582aa33e-115b-42cd-b65d-b3dbaf3643a9" />
+
+
+* * *
+
+<img width="1184" height="608" alt="image" src="https://github.com/user-attachments/assets/ff778556-cc65-4dad-8b81-2cd37d5d40cd" />
+
+
+* * *
+
+<img width="1614" height="987" alt="image" src="https://github.com/user-attachments/assets/e0732460-ee62-4948-b625-f65e79bd40bb" />
+
+
+* * *
+
+<img width="1558" height="851" alt="image" src="https://github.com/user-attachments/assets/09977a3b-cfdd-4f4e-abb2-20557215d5f9" />
+
+
+* * *
+
+<img width="1260" height="649" alt="image" src="https://github.com/user-attachments/assets/2bb6f67c-170b-46a5-8d18-846ca76f1a5b" />
+
+
+* * *
+
+<img width="973" height="335" alt="image" src="https://github.com/user-attachments/assets/c6dd4600-5b2f-4e6a-9617-6a50b4ddb6b7" />
+
+
+* * *
+
+<img width="1583" height="932" alt="image" src="https://github.com/user-attachments/assets/22e4a43c-cad0-44ff-82a9-22f3d56fe1dc" />
+
+
+* * *
+
+<img width="1068" height="445" alt="image" src="https://github.com/user-attachments/assets/67aebbc6-1680-4db4-8981-8eee2115ec60" />
+
+## 3.4. Mobil Uygulama Kullanımı
+
+### **1. Aşama: Mobil Uygulama İndirme**
+
+* * *
+
+**Bu aşamada; Google Play Store veya Apple App Store üzerinden Moodle mobil uygulamasını indirip 1-7 numaraları ile gösterilen aşamaları sırasıyla takip ederek giriş yapınız.**
+
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/fd9594c3-442d-4e28-903e-e07ae12a582e" />
+
+
+* * *
+
+##### **"Senin siten" alanına https://moodle.oyakder.org.tr yazarak devam ediniz.**
+
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/6e26fdc1-cfd9-4784-9463-e4347023e7b4" />
+
+
+* * *
+
+<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/7c1cc016-a714-4548-9ca5-2b35b06e0845" />
+
+
+* * *
+
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/cc386d53-b7d9-42b2-ae6b-2cbdb5040212" />
+
+
+* * *
+
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/7c71f4e3-587d-4743-9f61-b83c9f5de923" />
+
+
+* * *
+
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/a5261b2d-4384-4c1f-bcf4-066756c06a4e" />
+
+
+### **2. Aşama: Ders İçeriğine Erişme ve Sınav Olma**
+
+* * *
+
+**Bu aşamada; derse erişmek ve sınav olmak için 8-16 numaralı aşamaları sırasıyla tamamlayınız.**
+
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/b6cf4e8c-fd53-4095-a496-79df2550e3bb" />
+
+
+* * *
+
+<img width="4380" height="2424" alt="image" src="https://github.com/user-attachments/assets/b2b28a44-da2b-4a32-8368-4a7d92a69845" />
+
+
+* * *
+
+<img width="4380" height="2424" alt="image" src="https://github.com/user-attachments/assets/4ceb0457-aec8-4f2f-9793-3083b441190f" />
+
+
+### **3. Aşama: Ders Konularını İşleme ve Kitap İndirme**
+
+* * *
+
+**Bu aşamada; istediğiniz dersin konusunu işlemek ve internet olmadan derslere devam etmek için 1-8 numaraları aşamaları sırasıyla yapınız.**
+
+<img width="5472" height="2424" alt="image" src="https://github.com/user-attachments/assets/3a0930e9-6722-46d7-b6bd-f5680491339a" />
+
+
+* * *
+
+<img width="2196" height="2424" alt="image" src="https://github.com/user-attachments/assets/bb6c47d8-96ae-47e2-8ed1-48113deb7526" />
