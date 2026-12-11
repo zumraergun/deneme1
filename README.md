@@ -2651,6 +2651,8 @@ Tablonun hemen üzerindeki **Tablo verilerini şu biçimde indir** (Download tab
 
 <img width="1120" height="399" alt="image" src="https://github.com/user-attachments/assets/1dc7207a-cc55-4f86-b045-3f76ec31c60e" />
 
+* * *
+
 <img width="379" height="661" alt="image" src="https://github.com/user-attachments/assets/808e15f0-6403-4aa6-bd89-d5e81635e5d2" />
 
 
@@ -2674,7 +2676,6 @@ Raporda görünmesini istemediğiniz etkinliklerin onay işaretini kaldırın (y
 *Doğrulama:* Yalnızca seçili etkinlikler ve istediğiniz not gösterim seçenekleri işaretli kalır.
 
 <img width="750" height="157" alt="image" src="https://github.com/user-attachments/assets/60a78d7e-6d05-4469-8bb7-277afba717de" />
-
 
 * * *
 
