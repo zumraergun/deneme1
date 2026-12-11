@@ -21,133 +21,123 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Görselleri yerel klasöre indir ve doğrula
+      - name: Görselleri indir ve stil dosyalarını hazırla
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
-          cat << 'EOF' > fetch_images.py
-          import os
-          import re
-          import sys
-          import time
-          import urllib.error
-          import urllib.request
+          cat << 'EOF' > prepare.py
+          import json, os, re, sys, time, urllib.error, urllib.request
 
           IMG_DIR = "_pdf_imgs"
           os.makedirs(IMG_DIR, exist_ok=True)
+          md_text = open("README.md", encoding="utf-8").read()
 
-          with open("README.md", "r", encoding="utf-8") as f:
-              md_text = f.read()
-
-          # 1) GitHub API uzerinden imzali CDN URL'lerini topla (rate limit asimi icin)
-          signed_by_uuid = {}
-          token = os.environ.get("GITHUB_TOKEN", "")
-          repo = os.environ.get("GITHUB_REPOSITORY", "")
+          signed = {}
+          token, repo = os.environ.get("GITHUB_TOKEN", ""), os.environ.get("GITHUB_REPOSITORY", "")
           if token and repo:
               try:
                   req = urllib.request.Request(
                       f"https://api.github.com/repos/{repo}/readme",
-                      headers={
-                          "Authorization": f"Bearer {token}",
-                          "Accept": "application/vnd.github.html+json",
-                          "User-Agent": "Mozilla/5.0",
-                      },
+                      headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github.html+json", "User-Agent": "Mozilla/5.0"},
                   )
-                  with urllib.request.urlopen(req, timeout=30) as resp:
-                      rendered_html = resp.read().decode("utf-8", errors="ignore")
-                  for u in re.findall(r'https://[^\s"\'<>]+', rendered_html):
+                  html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", errors="ignore")
+                  for u in re.findall(r'https://[^\s"\'<>]+', html):
                       if "private-user-images.githubusercontent.com" in u:
-                          m = re.search(
-                              r'([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})',
-                              u,
-                              re.I,
-                          )
+                          m = re.search(r'([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})', u, re.I)
                           if m:
-                              signed_by_uuid[m.group(1).lower()] = u.replace("&amp;", "&")
-                  print(f"API uzerinden bulunan imzali gorsel sayisi: {len(signed_by_uuid)}")
-              except Exception as exc:
-                  print(f"API on tarama uyarisi: {exc}")
+                              signed[m.group(1).lower()] = u.replace("&", "&")
+                  print(f"API imzali gorsel: {len(signed)}")
+              except Exception as e:
+                  print(f"API uyarisi: {e}")
 
-          # 2) README.md icindeki tum gorsel URL'lerini bul
-          html_urls = re.findall(r'<img\b[^>]*?\bsrc=["\'](https?://[^"\']+)["\']', md_text, re.I)
-          md_urls = re.findall(r'!\[[^\]]*\]\((https?://[^)\s]+)\)', md_text)
-          unique_urls = list(dict.fromkeys(html_urls + md_urls))
+          urls = list(dict.fromkeys(
+              re.findall(r'<img\b[^>]*?\bsrc=["\'](https?://[^"\']+)["\']', md_text, re.I)
+              + re.findall(r'!\[[^\]]*\]\((https?://[^)\s]+)\)', md_text)
+          ))
+          print(f"Toplam gorsel: {len(urls)}")
 
-          print(f"Toplam benzersiz gorsel URL sayisi: {len(unique_urls)}")
-
-          def download_image(candidates, idx):
-              headers = {
-                  "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
-                  "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
-              }
-              for url in candidates:
+          headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36"}
+          url_map, failed = {}, 0
+          for i, orig in enumerate(urls, 1):
+              m = re.search(r'([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})', orig, re.I)
+              cands = ([signed[m.group(1).lower()]] if m and m.group(1).lower() in signed else []) + [orig]
+              saved = None
+              for u in cands:
                   for attempt in range(1, 5):
                       try:
-                          req = urllib.request.Request(url, headers=headers)
-                          with urllib.request.urlopen(req, timeout=30) as resp:
-                              data = resp.read()
-                              ctype = resp.headers.get("Content-Type", "").lower()
-                          head = data.lstrip()[:20].lower()
-                          if len(data) < 100 or head.startswith((b"<!doctype", b"<html")):
-                              raise ValueError(f"Gorsel yerine HTML dondu ({ctype})")
-                          if "jpeg" in ctype or "jpg" in ctype:
-                              ext = ".jpg"
-                          elif "webp" in ctype:
-                              ext = ".webp"
-                          elif "gif" in ctype:
-                              ext = ".gif"
-                          elif "svg" in ctype:
-                              ext = ".svg"
-                          else:
-                              ext = ".png"
-                          rel_path = f"{IMG_DIR}/img_{idx:04d}{ext}"
-                          with open(rel_path, "wb") as out:
-                              out.write(data)
-                          return rel_path
+                          resp = urllib.request.urlopen(urllib.request.Request(u, headers=headers), timeout=30)
+                          data, ct = resp.read(), resp.headers.get("Content-Type", "").lower()
+                          if len(data) < 100 or data.lstrip()[:15].lower().startswith((b"<!doctype", b"<html")):
+                              raise ValueError("HTML dondu")
+                          ext = ".jpg" if "jpeg" in ct or "jpg" in ct else ".webp" if "webp" in ct else ".gif" if "gif" in ct else ".png"
+                          saved = f"{IMG_DIR}/img_{i:04d}{ext}"
+                          open(saved, "wb").write(data)
+                          break
                       except urllib.error.HTTPError as err:
                           if err.code in (429, 500, 502, 503, 504):
-                              retry_after = err.headers.get("Retry-After")
-                              wait = int(retry_after) if retry_after and retry_after.isdigit() else (2 ** attempt) * 2
-                              print(f"HTTP {err.code}, {wait}sn bekleniyor ({idx})...")
-                              time.sleep(wait)
+                              time.sleep((2 ** attempt) * 2)
                           else:
-                              print(f"HTTP {err.code} hatasi ({url}): deneme atlandi")
                               break
-                      except Exception as exc:
-                          print(f"Indirme uyarisi ({idx}, deneme {attempt}): {exc}")
+                      except Exception:
                           time.sleep(2 * attempt)
-              return None
-
-          url_map = {}
-          failed = 0
-          for i, orig_url in enumerate(unique_urls, start=1):
-              candidates = []
-              m = re.search(
-                  r'([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})',
-                  orig_url,
-                  re.I,
-              )
-              if m and m.group(1).lower() in signed_by_uuid:
-                  candidates.append(signed_by_uuid[m.group(1).lower()])
-              candidates.append(orig_url)
-
-              local_path = download_image(candidates, i)
-              if local_path:
-                  url_map[orig_url] = local_path
+                  if saved:
+                      break
+              if saved:
+                  url_map[orig] = saved
               else:
                   failed += 1
-                  print(f"BASARISIZ: {orig_url}")
-              time.sleep(0.3)
+                  print(f"BASARISIZ: {orig}")
+              time.sleep(0.2)
 
-          print(f"SONUC -> Indirilen: {len(url_map)} / {len(unique_urls)} | Basarisiz: {failed}")
-          if unique_urls and len(url_map) == 0:
-              print("HATA: Hicbir gorsel indirilemedi, islem durduruluyor.")
+          print(f"SONUC: Indirilen={len(url_map)}/{len(urls)}, Basarisiz={failed}")
+          if urls and not url_map:
               sys.exit(1)
 
-          # 3) URL'leri yerel dosya yollariyla degistir ve sabit boyut ozelliklerini temizle
-          local_md = md_text
-          for orig_url, local_path in url_map.items():
-              local_md = local_md.replace(orig_url, local_path)
+          out_md = md_text
+          for k, v in url_map.items():
+              out_md = out_md.replace(k, v)
+          out_md = re.sub(r'(<img\b[^>]*?)\s+(?:width|height)=["\'][^"\']*["\']', r'\1', out_md, flags=re.I)
+          out_md = re.sub(r'(<img\b[^>]*?)\s+(?:width|height)=["\'][^"\']*["\']', r'\1', out_md, flags=re.I)
+          open("README_local.md", "w", encoding="utf-8").write(out_md)
 
-          local_md = re.sub(r
+          css = """
+          body { font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 10.5pt; line-height: 1.6; color: #1f2937; }
+          h1 { font-size: 18pt; border-bottom: 2px solid #F98012; padding-bottom: 6px; break-after: avoid; }
+          h1:not(:first-of-type) { break-before: page; }
+          h2 { font-size: 14pt; color: #C85A00; break-after: avoid; }
+          h3, h4 { break-after: avoid; }
+          img { max-width: 100% !important; max-height: 220mm !important; width: auto !important; height: auto !important; display: block; margin: 12px auto; border: 1px solid #e5e7eb; border-radius: 6px; break-inside: avoid; }
+          table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 9.5pt; break-inside: avoid; }
+          th, td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; }
+          th { background-color: #fff7ed; color: #9a3412; }
+          a { color: #c2410c; text-decoration: none; }
+          """
+          open("pdf-style.css", "w", encoding="utf-8").write(css)
+
+          cfg = {
+              "stylesheet": ["pdf-style.css"],
+              "launch_options": {"args": ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"]},
+              "pdf_options": {
+                  "format": "A4", "timeout": 0, "printBackground": True, "displayHeaderFooter": True,
+                  "margin": {"top": "20mm", "bottom": "20mm", "left": "16mm", "right": "16mm"},
+                  "headerTemplate": "<div></div>",
+                  "footerTemplate": '<div style="font-size:9px;width:100%;text-align:center;color:#6b7280;font-family:sans-serif;">Sayfa <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+              },
+          }
+          open("pdf-config.json", "w", encoding="utf-8").write(json.dumps(cfg))
+          EOF
+          python3 prepare.py
+
+      - name: Markdown dosyasını PDF'e dönüştür
+        run: |
+          npx --yes md-to-pdf README_local.md --config-file pdf-config.json
+          mv README_local.pdf README.pdf
+          ls -lh README.pdf
+
+      - name: PDF çıktısını indirilebilir yap
+        uses: actions/upload-artifact@v5
+        with:
+          name: README-PDF
+          path: README.pdf
+          if-no-files-found: error
